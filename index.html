@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>Pomodoro Timer</h1>
+
+    <div class="settings">
+      <label>
+        Work (min):
+        <input type="number" id="workInput" min="1" max="120" value="25">
+      </label>
+      <label>
+        Break (min):
+        <input type="number" id="breakInput" min="1" max="60" value="5">
+      </label>
+    </div>
+
+    <div class="progress-ring">
+      <svg width="160" height="160">
+        <circle class="bg" r="70" cx="80" cy="80"></circle>
+        <circle class="fg" r="70" cx="80" cy="80"></circle>
+      </svg>
+      <div id="timer">25:00</div>
+    </div>
+
+    <p id="sessionLabel">Work Time</p>
+    <p id="cycleCount">Cycles Completed: 0</p>
+
+    <div class="buttons">
+      <button onclick="startTimer()">Start</button>
+      <button onclick="pauseTimer()">Pause</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    <button id="themeToggle">🌙 Toggle Dark Mode</button>
+  </div>
+
+  <audio id="beep" src="https://www.soundjay.com/buttons/beep-07.mp3" preload="auto"></audio>
+  <script src="index.js"></script>
+</body>
+</html>
